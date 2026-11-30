@@ -6,20 +6,21 @@
   <title>The CERT Life Protocol™ — Reader Resource Hub &amp; Interactive Fillable PDF Toolkit</title>
   <meta
     name="description"
-    content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera. Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
+    content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera (certwell.info). Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
   />
 
   <!--
   ==============================================================================
-  THE CERT LIFE PROTOCOL™ — GITHUB PAGES DEPLOYMENT QUICK CHECKLIST
+  THE CERT LIFE PROTOCOL™ — GITHUB PAGES + GOOGLE SHEETS QUICK CHECKLIST
   ==============================================================================
   1. Upload this file as `index.html` to the root of your public GitHub repo.
   2. Upload your two PDFs right alongside `index.html` in the exact same root:
        - CERT_Life_Fillable_Toolkit_Pack_Letter.pdf
        - CERT_Life_AppendixA_Physician_Briefing_2Page.pdf
-  3. Enable GitHub Pages: Settings -> Pages -> Branch: main -> Folder: / (root).
-  4. (Optional) Paste your free Formspree endpoint URL into `CONFIG.waitlistEndpoint`
-     near the bottom of this file to receive Founding Reader Waitlist signups.
+  3. Enable GitHub Pages (main / root) + custom domain `certwell.info` + Enforce HTTPS.
+  4. Paste your deployed Google Apps Script Web App URL (ending in `/exec`) into
+     `CONFIG.waitlistEndpoint` near the bottom of this file to save unlimited
+     Founding Reader Waitlist signups straight to your Google Sheet.
   ==============================================================================
   -->
 
@@ -508,7 +509,7 @@
     </section>
 
     <!-- =========================================================================
-         SECTION 4: FOUNDING READER WAITLIST (OPTIONAL STANDALONE APP)
+         SECTION 4: FOUNDING READER WAITLIST (GOOGLE SHEETS + APPS SCRIPT)
     ========================================================================== -->
     <section id="waitlist" class="scroll-mt-24">
       <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
@@ -716,7 +717,7 @@
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs text-slate-500 leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-        <div class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub</div>
+        <div class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certwell.info)</div>
         <div>&copy; 2026 Jacob Rivera. All rights reserved.</div>
       </div>
 
@@ -743,12 +744,12 @@
   </footer>
 
   <!-- =========================================================================
-       INTERACTIVE PAGE LOGIC (100% SELF-CONTAINED)
+       INTERACTIVE PAGE LOGIC (PRE-WIRED FOR GOOGLE SHEETS + APPS SCRIPT)
   ========================================================================== -->
   <script>
     /**
      * =========================================================================
-     * DEPLOYMENT CONFIGURATION — EDIT ONLY THESE 3 VALUES IF NEEDED
+     * DEPLOYMENT CONFIGURATION — PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
      * =========================================================================
      */
     const CONFIG = {
@@ -756,9 +757,8 @@
       fillableToolkitUrl: './CERT_Life_Fillable_Toolkit_Pack_Letter.pdf',
       physicianSheetUrl: './CERT_Life_AppendixA_Physician_Briefing_2Page.pdf',
 
-      // Paste your free Formspree endpoint URL here (e.g. 'https://formspree.io/f/yourid').
-      // Leave empty ('') to run in preview mode until connected.
-      waitlistEndpoint: ''
+      // Live Google Apps Script Web App URL (saves unlimited signups straight to Google Sheets)
+      waitlistEndpoint: 'https://script.google.com/macros/s/AKfycby5toKppein2-unJ9Njy9C4_Dr_5q_Y-8VtB_vRSmdvg4y075DYGQHhc2qCKAivMS9UsA/exec'
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1082,7 +1082,7 @@
           const dtEnd = formatIcsDateTime(ev.dateObj, endHour, endMin);
 
           lines.push('BEGIN:VEVENT');
-          lines.push(`UID:certlifeprotocol-${dateInput.value}-${idx}@certlifeprotocol.local`);
+          lines.push(`UID:certlifeprotocol-${dateInput.value}-${idx}@certwell.info`);
           lines.push(`DTSTAMP:${nowStamp}`);
           lines.push(`DTSTART:${dtStart}`);
           lines.push(`DTEND:${dtEnd}`);
@@ -1116,7 +1116,7 @@
     }
 
     /* -------------------------------------------------------------------------
-       FOUNDING READER WAITLIST FORM SUBMISSION
+       FOUNDING READER WAITLIST SUBMISSION (CORS-SAFE GOOGLE SHEETS + APPS SCRIPT)
     -------------------------------------------------------------------------- */
     const waitlistForm = document.getElementById('waitlist-form');
     if (waitlistForm) {
@@ -1156,24 +1156,35 @@
 
         try {
           if (CONFIG.waitlistEndpoint) {
+            // Uses text/plain to bypass CORS preflight (required for Google Apps Script Web Apps)
             const response = await fetch(CONFIG.waitlistEndpoint, {
               method: 'POST',
+              redirect: 'follow',
               headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json'
+                'Content-Type': 'text/plain;charset=utf-8'
               },
               body: JSON.stringify({
                 firstName,
                 email,
                 platform,
                 bookFormat,
-                source: 'The CERT Life Protocol Reader Resource Page',
+                source: 'certwell.info Reader Resource Page',
                 submittedAt: new Date().toISOString()
               })
             });
 
             if (!response.ok) {
               throw new Error('Server returned status ' + response.status);
+            }
+
+            // Verify JSON status if Apps Script returned a structured error
+            try {
+              const result = await response.json();
+              if (result && result.status === 'error') {
+                throw new Error(result.message || 'Apps Script error');
+              }
+            } catch (parseErr) {
+              // If response was non-JSON 200 OK, treat submission as succeeded
             }
           } else {
             await new Promise((resolve) => setTimeout(resolve, 450));
@@ -1189,7 +1200,7 @@
               '</strong>) is registered. We&rsquo;ll reach out first with priority book-buyer access if and when the standalone <em>CERT Life™ Companion App</em> launches.' +
               (CONFIG.waitlistEndpoint
                 ? ''
-                : '<span class="block mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">Preview Mode Note: Paste your free Formspree endpoint URL into <code>CONFIG.waitlistEndpoint</code> inside <code>index.html</code> so submissions are saved to your inbox.</span>');
+                : '<span class="block mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">Preview Mode Note: Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>) into <code>CONFIG.waitlistEndpoint</code> inside <code>index.html</code> so signups save to your Google Sheet.</span>');
           }
           successBox.classList.remove('hidden');
           showToast('Founding Reader registration received!');
