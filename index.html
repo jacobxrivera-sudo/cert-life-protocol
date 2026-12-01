@@ -6,7 +6,7 @@
   <title>The CERT Life Protocol™ — Reader Resource Hub &amp; Interactive Fillable PDF Toolkit</title>
   <meta
     name="description"
-    content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera (certwell.info). Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
+    content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera (certlife.info). Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
   />
 
   <!--
@@ -17,10 +17,9 @@
   2. Upload your two PDFs right alongside `index.html` in the exact same root:
        - CERT_Life_Fillable_Toolkit_Pack_Letter.pdf
        - CERT_Life_AppendixA_Physician_Briefing_2Page.pdf
-  3. Enable GitHub Pages (main / root) + custom domain `certwell.info` + Enforce HTTPS.
-  4. Paste your deployed Google Apps Script Web App URL (ending in `/exec`) into
-     `CONFIG.waitlistEndpoint` near the bottom of this file to save unlimited
-     Founding Reader Waitlist signups straight to your Google Sheet.
+  3. Enable GitHub Pages (main / root) + custom domain `certlife.info` + Enforce HTTPS.
+  4. Your deployed Google Apps Script Web App URL (ending in `/exec`) is already
+     wired into `CONFIG.waitlistEndpoint` near the bottom of this file.
   ==============================================================================
   -->
 
@@ -717,7 +716,7 @@
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs text-slate-500 leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-        <div class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certwell.info)</div>
+        <div class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certlife.info)</div>
         <div>&copy; 2026 Jacob Rivera. All rights reserved.</div>
       </div>
 
@@ -749,7 +748,7 @@
   <script>
     /**
      * =========================================================================
-     * DEPLOYMENT CONFIGURATION — PASTE YOUR GOOGLE APPS SCRIPT /exec URL BELOW
+     * DEPLOYMENT CONFIGURATION — PRE-WIRED FOR CERTLIFE.INFO + GOOGLE SHEETS
      * =========================================================================
      */
     const CONFIG = {
@@ -1082,7 +1081,7 @@
           const dtEnd = formatIcsDateTime(ev.dateObj, endHour, endMin);
 
           lines.push('BEGIN:VEVENT');
-          lines.push(`UID:certlifeprotocol-${dateInput.value}-${idx}@certwell.info`);
+          lines.push(`UID:certlifeprotocol-${dateInput.value}-${idx}@certlife.info`);
           lines.push(`DTSTAMP:${nowStamp}`);
           lines.push(`DTSTART:${dtStart}`);
           lines.push(`DTEND:${dtEnd}`);
@@ -1168,7 +1167,7 @@
                 email,
                 platform,
                 bookFormat,
-                source: 'certwell.info Reader Resource Page',
+                source: 'certlife.info Reader Resource Page',
                 submittedAt: new Date().toISOString()
               })
             });
