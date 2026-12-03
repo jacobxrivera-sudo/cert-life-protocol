@@ -9,12 +9,26 @@
     content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera (certlife.info). Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
   />
 
+  <!-- Official Brand Favicon & Social Share Preview (Open Graph / X) -->
+  <link rel="icon" type="image/jpeg" href="./cert-life-logo.jpg" />
+  <link rel="apple-touch-icon" href="./cert-life-logo.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The CERT Life Protocol™ — Reader Resource Hub" />
+  <meta
+    property="og:description"
+    content="Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, 1-click 14-day kitchen-prep calendar generator, and 2-page Physician Briefing Sheet."
+  />
+  <meta property="og:image" content="https://certlife.info/cert-life-logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://certlife.info/cert-life-logo.jpg" />
+
   <!--
   ==============================================================================
   THE CERT LIFE PROTOCOL™ — GITHUB PAGES + GOOGLE SHEETS QUICK CHECKLIST
   ==============================================================================
   1. Upload this file as `index.html` to the root of your public GitHub repo.
-  2. Upload your two PDFs right alongside `index.html` in the exact same root:
+  2. Upload your logo and two PDFs right alongside `index.html` in the exact same root:
+       - cert-life-logo.jpg
        - CERT_Life_Fillable_Toolkit_Pack_Letter.pdf
        - CERT_Life_AppendixA_Physician_Briefing_2Page.pdf
   3. Enable GitHub Pages (main / root) + custom domain `certlife.info` + Enforce HTTPS.
@@ -88,14 +102,27 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand Identity + 4-Phase Cyclic Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-certNavy flex items-center justify-center shadow-sm border border-amber-400/40">
-          <svg viewBox="0 0 40 40" class="w-6 h-6" aria-hidden="true">
-            <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3.5" />
-            <path d="M20 6 A14 14 0 0 1 31 11" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M33 15 A14 14 0 0 1 31 29" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M27 32 A14 14 0 0 1 13 32" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M9 29 A14 14 0 0 1 16 7" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="20" cy="20" r="2.5" fill="#FDE68A" />
+        <div class="w-10 h-10 rounded-xl bg-[#252F42] flex items-center justify-center shadow-sm border border-amber-400/40 overflow-hidden shrink-0">
+          <!-- Crisp 4-Quadrant Emblem Matching cert-life-logo.jpg (Roots, Sprout, Bloom, Leaves) -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
+            <!-- Outer & Inner Segmented Phase Rings -->
+            <path d="M16 14 A24 24 0 0 1 48 14" fill="none" stroke="#5BC0BE" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M50 16 A24 24 0 0 1 50 48" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M48 50 A24 24 0 0 1 16 50" fill="none" stroke="#D9B45A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M14 48 A24 24 0 0 1 14 16" fill="none" stroke="#E59A3C" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Diagonal Quadrant Dividers -->
+            <line x1="16" y1="16" x2="48" y2="48" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.4" />
+            <line x1="48" y1="16" x2="16" y2="48" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.4" />
+            <!-- Top: Teal Roots -->
+            <path d="M32 11 V18 M32 16 L26 21 M32 16 L38 21 M29 19 L27 24 M35 19 L37 24" fill="none" stroke="#5BC0BE" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Right: Green Sprout -->
+            <path d="M47 38 V30 M47 33 C47 29 51 27 53 28 C52 31 50 33 47 33 Z M47 34 C47 30 43 29 41 30 C42 33 44 34 47 34 Z" fill="#34D399" stroke="#34D399" stroke-width="1.2" stroke-linejoin="round" />
+            <!-- Bottom: Gold Lotus Bloom -->
+            <path d="M32 52 V46 M32 47 C29 44 29 41 32 39 C35 41 35 44 32 47 Z M32 47 C27 46 25 43 26 41 C28 42 30 44 32 47 Z M32 47 C37 46 39 43 38 41 C36 42 34 44 32 47 Z" fill="#D9B45A" stroke="#D9B45A" stroke-width="1" stroke-linejoin="round" />
+            <!-- Left: Amber-Orange Falling Leaves -->
+            <ellipse cx="16" cy="28" rx="2.6" ry="1.4" transform="rotate(-35 16 28)" fill="#E59A3C" />
+            <ellipse cx="20" cy="34" rx="2.4" ry="1.3" transform="rotate(25 20 34)" fill="#E59A3C" />
+            <ellipse cx="15" cy="37" rx="2.1" ry="1.2" transform="rotate(-20 15 37)" fill="#E59A3C" />
           </svg>
         </div>
         <div>
@@ -106,6 +133,7 @@
 
       <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <a href="#simple-overview" class="hover:text-certTeal transition py-2">2-Min Overview</a>
         <a href="#toolkit" class="hover:text-certTeal transition py-2">Fillable PDF Toolkit</a>
         <a href="#calendar-gen" class="hover:text-certTeal transition py-2">Calendar Generator</a>
         <a href="#diy-setup" class="hover:text-certTeal transition py-2">5-Min Device Guide</a>
@@ -139,523 +167,83 @@
         <div class="bg-amber-400"></div>
       </div>
 
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-teal-100">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          The CERT Metabolic State-Machine • Software for Your Metabolism™
-        </div>
-
-        <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
-          Welcome to <span class="text-amber-300">The CERT Life Protocol™</span> Reader Hub.
-        </h1>
-
-        <p class="font-serif text-base sm:text-lg text-teal-50/95 leading-relaxed">
-          Everything you need to run your 4-phase, 14-day cyclic state-machine (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild)
-          and its <strong class="font-sans font-semibold text-white">12 real-world biological &amp; environmental collisions solved</strong>
-          is ready immediately—100% standalone with no mandatory app or subscription, including your
-          <strong class="font-sans font-semibold text-white">11-page Interactive Fillable &amp; Printable PDF Toolkit</strong>,
-          a 1-click <strong class="font-sans font-semibold text-white">Kitchen-Prep Calendar Generator</strong>, and your
-          <strong class="font-sans font-semibold text-white">5-Minute DIY Own-Device Guide</strong>.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <a
-            id="hero-download-btn"
-            href="./CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
-            download="CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg transition"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-            </svg>
-            Download 11-Page Fillable PDF Toolkit
-          </a>
-          <a
-            href="#waitlist"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition"
-          >
-            Join Founding Reader App Waitlist
-          </a>
-        </div>
-
-        <p class="text-xs text-teal-200/85 pt-1">
-          Instant direct download — no email or login required to access your book toolkit.
-        </p>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 1: IMMEDIATE FILLABLE PDF DOWNLOADS & DEVICE GUIDE
-    ========================================================================== -->
-    <section id="toolkit" class="scroll-mt-24 space-y-6">
-      <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-certTeal">Step 1 • Immediate Digital &amp; Print Downloads</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Interactive Fillable &amp; Printable Toolkit Pack (8.5&quot; &times; 11&quot;)
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          Standard Kindle eBooks do not support clickable checkboxes or direct PDF printing. These full-size US Letter
-          <strong class="text-slate-800">AcroForm PDFs</strong> let you type dates, check boxes, save fresh copies every quarter,
-          email Pages 1–2 straight to your physician, or print crisp sheets for your refrigerator.
-        </p>
-      </div>
-
-      <!-- Two Download Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Primary Card: Complete 11-Page Fillable Pack -->
-        <div class="bg-white rounded-2xl border-2 border-certTeal/20 p-6 shadow-sm flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-teal-50 text-certTeal text-[11px] font-bold uppercase tracking-wide">
-                Recommended • Complete Pack
-              </span>
-              <span class="text-xs font-semibold text-slate-400">11 Pages • US Letter</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">
-              Complete Interactive Fillable Toolkit Pack
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Every form from Appendices A, B, and C with real clickable checkboxes and typeable fields—including your
-              <strong>2-Page Physician Briefing Sheet</strong>, <strong>16-Day Fill-In Wall Calendar</strong>,
-              <strong>12-Month Seasonal Planner</strong>, <strong>Kitchen Fridge Cheat Sheet</strong>,
-              <strong>Day &minus;4 Cofactor Map</strong>, and <strong>14-Day Biometric Log</strong>.
-            </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-teal-100">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            The CERT Metabolic State-Machine • Software for Your Metabolism™
           </div>
-          <div class="space-y-2">
+
+          <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
+            Welcome to <span class="text-amber-300">The CERT Life Protocol™</span> Reader Hub.
+          </h1>
+
+          <p class="font-serif text-base sm:text-lg text-teal-50/95 leading-relaxed">
+            Everything you need to run your 4-phase, 14-day cyclic state-machine (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild)
+            and its <strong class="font-sans font-semibold text-white">12 real-world biological &amp; environmental collisions solved</strong>
+            is ready immediately—100% standalone with no mandatory app or subscription, including your
+            <strong class="font-sans font-semibold text-white">11-page Interactive Fillable &amp; Printable PDF Toolkit</strong>,
+            a 1-click <strong class="font-sans font-semibold text-white">Kitchen-Prep Calendar Generator</strong>, and your
+            <strong class="font-sans font-semibold text-white">5-Minute DIY Own-Device Guide</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <a
-              id="primary-toolkit-link"
+              id="hero-download-btn"
               href="./CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
               download="CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
-              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-sm transition"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
               </svg>
-              Download Fillable Toolkit (PDF)
+              Download 11-Page Fillable PDF Toolkit
             </a>
-            <p class="text-[11px] text-center text-slate-400">
-              File: <code class="font-mono text-slate-500">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code>
-            </p>
-          </div>
-        </div>
-
-        <!-- Secondary Card: 2-Page Standalone Physician Handout -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wide">
-                Doctor Visit Handout
-              </span>
-              <span class="text-xs font-semibold text-slate-400">2 Pages • US Letter</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900">
-              Standalone 2-Page Physician Briefing Sheet
-            </h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              A crisp, print-optimized 2-page clinical summary of Appendix A (protocol schedule, OTC cofactor interactions,
-              contraindication check, and 4-quarter lab order reference) sized to print front-and-back on a single sheet for
-              your primary-care appointment.
-            </p>
-          </div>
-          <div class="space-y-2">
             <a
-              id="physician-pdf-link"
-              href="./CERT_Life_AppendixA_Physician_Briefing_2Page.pdf"
-              download="CERT_Life_AppendixA_Physician_Briefing_2Page.pdf"
-              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition"
+              href="#waitlist"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-              </svg>
-              Download 2-Page Physician Sheet (PDF)
+              Join Founding Reader App Waitlist
             </a>
-            <p class="text-[11px] text-center text-slate-400">
-              File: <code class="font-mono text-slate-500">CERT_Life_AppendixA_Physician_Briefing_2Page.pdf</code>
-            </p>
           </div>
-        </div>
-      </div>
 
-      <!-- Device-Specific Instructions Tabs -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-certTeal">
-            How to Use Your Fillable PDF on Any Device
-          </h3>
-          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Device instructions">
-            <button
-              type="button"
-              role="tab"
-              data-device-tab="desktop"
-              onclick="selectDeviceTab('desktop')"
-              class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-certTeal text-white cursor-pointer"
-            >
-              Desktop / Browser
-            </button>
-            <button
-              type="button"
-              role="tab"
-              data-device-tab="tablet"
-              onclick="selectDeviceTab('tablet')"
-              class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
-            >
-              iPad / Tablet
-            </button>
-            <button
-              type="button"
-              role="tab"
-              data-device-tab="scribe"
-              onclick="selectDeviceTab('scribe')"
-              class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
-            >
-              Kindle Scribe
-            </button>
-            <button
-              type="button"
-              role="tab"
-              data-device-tab="printer"
-              onclick="selectDeviceTab('printer')"
-              class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
-            >
-              Home Printer
-            </button>
-          </div>
-        </div>
-
-        <div id="device-tab-content" class="text-sm text-slate-700 leading-relaxed">
-          <p>
-            <strong>Windows, Mac &amp; Chromebook:</strong> Open <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code>
-            directly in <strong>Chrome, Edge, Safari, macOS Preview, or Adobe Acrobat Reader</strong>. Click checkboxes, type your
-            dates and lab numbers, save a fresh copy (e.g., <em>Cycle1_Spring.pdf</em>), and email Pages 1–2 directly to your physician.
+          <p class="text-xs text-teal-200/85 pt-1">
+            Instant direct download — no email or login required to access your book toolkit.
           </p>
         </div>
 
-        <!-- Collapsible 11-Page Inventory -->
-        <details class="group pt-2 border-t border-slate-100">
-          <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-slate-700 hover:text-certTeal py-1">
-            <span>See all 11 interactive pages included inside the Toolkit Pack</span>
-            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </summary>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 text-xs text-slate-600">
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Pages 1–2:</strong> Appendix A — Physician Briefing Sheet &amp; Fillable 4-Quarter Lab Grid</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 3:</strong> Appendix B — One-Page Safety Tripwires, Drug Interactions &amp; Profile Flags</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 4:</strong> Appendix C.1 — Clickable 6-Aisle Consolidated 14-Day Grocery List</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 5:</strong> Appendix C.2 &amp; C.3 — Six-Block Batch-Prep &amp; 14-Day Execution Tracker</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 6:</strong> Appendix C.4 — Reusable 4&times;4 Fill-In-Your-Dates 16-Day Wall Calendar</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 7:</strong> Appendix C.5 — 12-Month Seasonal Rhythm &amp; Quarterly Lab Planner</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 8:</strong> Appendix C.6 — 1-Page Kitchen Chemistry &amp; 5-Dressing Fridge Cheat Sheet</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 9:</strong> Appendix C.7 — Day &minus;4 Multi-Unit Cofactor Organizer Staging Map</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 10:</strong> Appendix C.8 — 14-Day Hybrid Wearable &amp; Zero-Wearable Biometric Log</div>
-            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-certTeal">Page 11:</strong> Appendix C.9 — Post-Day 14 Cycle Debrief &amp; Next-Cycle Adjustment Card</div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 2: 1-CLICK 14-DAY CALENDAR (.ICS) GENERATOR
-    ========================================================================== -->
-    <section id="calendar-gen" class="scroll-mt-24">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <div class="space-y-2">
-          <span class="text-xs font-bold uppercase tracking-widest text-certTeal">Step 2 • Zero-App Automation Tool</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            1-Click Kitchen-Prep &amp; Phase Calendar Generator (<code class="text-xl font-mono text-certTeal">.ics</code>)
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            Pick your planned <strong>Day 1 Start Date</strong> below to instantly generate a private calendar file containing
-            all six 7:00 PM kitchen-prep reminders (cool acidic soaking, rapid 4 &deg;C RS3 shallow-pan chilling, and pressure cooking)
-            plus your Phase I–IV transition markers—importable in one tap into <strong>Apple Calendar, Google Calendar, or Outlook</strong>.
-          </p>
-        </div>
-
-        <!-- Date & Track Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
-          <div>
-            <label for="cycle-start-date" class="block text-xs font-bold text-slate-700 mb-1.5">
-              Choose Your Day 1 Start Date
-            </label>
-            <input
-              id="cycle-start-date"
-              type="date"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
+        <!-- Official Brand Logo Card (Trims top seam cleanly + automatic SVG fallback before image upload) -->
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-56 sm:w-64 lg:w-full max-w-[270px] aspect-square rounded-2xl bg-[#252F42] border border-amber-300/35 shadow-2xl overflow-hidden flex items-center justify-center p-1">
+            <img
+              id="hero-brand-logo"
+              src="./cert-life-logo.jpg"
+              alt="The CERT Life Protocol™ Official 4-Phase Cyclic Emblem"
+              class="w-full h-full object-cover object-bottom scale-[1.07] rounded-xl"
+              onerror="this.classList.add('hidden'); document.getElementById('hero-logo-fallback').classList.remove('hidden');"
             />
-          </div>
-
-          <div>
-            <label for="cycle-track" class="block text-xs font-bold text-slate-700 mb-1.5">
-              Operating Track
-            </label>
-            <select
-              id="cycle-track"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
-            >
-              <option value="STANDARD">Standard Track (BMI &ge; 18.5)</option>
-              <option value="ZERO_STARVATION">Zero-Starvation Track (100%–125% kcal)</option>
-            </select>
-          </div>
-
-          <button
-            type="button"
-            onclick="downloadIcsCalendar()"
-            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-sm transition cursor-pointer"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            Download Calendar (.ics)
-          </button>
-        </div>
-
-        <!-- Live Schedule Preview -->
-        <div class="space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Live Preview of Your Calculated Schedule
-          </div>
-          <div id="schedule-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 3: 5-MINUTE DIY OWN-DEVICE SETUP GUIDE (APPENDIX D.2)
-    ========================================================================== -->
-    <section id="diy-setup" class="scroll-mt-24 space-y-6">
-      <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-widest text-certTeal">Step 3 • Appendix D Quick-Reference</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Run The CERT Life Protocol™ App-Free With Your Own Devices (5-Minute Setup)
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          Prefer to use the smartwatch, ring, CGM, smart scale, and phone tools you already own? Every single closed-loop
-          guardrail works cleanly out of the box with zero third-party subscriptions.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-certIndigo flex items-center justify-center font-bold text-xs">223</div>
-          <h3 class="text-sm font-bold text-slate-900">HRV &amp; RHR (Native Wearable App)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Open <strong>Apple Health</strong>, <strong>Oura</strong>, <strong>Garmin Connect</strong>, or <strong>Whoop</strong> each morning
-            (stepping outside your strictly ungrounded silver RF canopy first if using Lane A). Compare your 3-day average to your 14-day baseline;
-            if HRV drops <strong>&gt; 15%</strong> or RHR climbs <strong>&gt; +5 bpm</strong>, shift straight to Phase IV.
-            <em>Cycling women: compare luteal nights to your prior luteal baseline (Sec. 13.5). If tracking causes sleep anxiety, remove trackers!</em>
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-          <div class="w-9 h-9 rounded-xl bg-teal-50 text-certTeal flex items-center justify-center font-bold text-xs">221</div>
-          <h3 class="text-sm font-bold text-slate-900">OTC CGM (Native Stelo / Lingo App)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Check trends directly inside <strong>Dexcom Stelo</strong> or <strong>Abbott Lingo</strong> (bypassing the 1–3 h Apple Health
-            sync lag). Ignore brief overnight arm-compression lows; if a daytime trend shows <strong>&ldquo;Below 70&rdquo; / &lt; 70 mg/dL</strong>
-            (<strong>&lt; 75</strong> Zero-Starvation) <strong>paired with symptoms</strong>, shift early to Phase II. <em>Wellness use only.</em>
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-certForest flex items-center justify-center font-bold text-xs">226</div>
-            <h3 class="text-sm font-bold text-slate-900">Phase IV 8-Hour Cold Lockout</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              The moment you rack your final set on Days 8, 10, 12, or 14, trigger a hands-free Siri or Google Assistant timer so
-              cold immersion never blunts hypertrophy:
-            </p>
-          </div>
-          <button
-            type="button"
-            onclick="copyVoicePrompt()"
-            class="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-certForest border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            Copy &ldquo;Set 8-Hr Cold Lockout&rdquo;
-          </button>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-50 text-certAmber flex items-center justify-center font-bold text-xs">310</div>
-          <h3 class="text-sm font-bold text-slate-900">7m &rarr; 18m Phone Clock Presets</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Save two presets in your built-in Clock app: <strong>7:00 — Mechanical Primer</strong> and <strong>18:00 — Quad-Band PBM</strong>
-            (keep skin cool &Delta;T &lt; 1.0 &deg;C). Skip for 24 h whenever morning resting capillary lactate reads <strong>&gt; 2.0 mM</strong>
-            (or &gt; 1.8 mM w/ unusual fatigue — Guardrail 222).
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-          <div class="w-9 h-9 rounded-xl bg-sky-50 text-certSlateBlue flex items-center justify-center font-bold text-xs">230</div>
-          <h3 class="text-sm font-bold text-slate-900">Dawn Light (Built-In Weather App)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Check local <strong>Sunrise</strong> in your phone&rsquo;s Weather app and add <strong>30–90 minutes</strong> for grazing-angle
-            morning light and natural outdoor grounding (Summer: dawn &amp; late-afternoon 15&deg;–35&deg;; Winter: bundled in warm shoes for
-            outdoor sky light + indoor LED — never wire indoor ground rods or AC mats).
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-          <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs">217</div>
-          <h3 class="text-sm font-bold text-slate-900">PWV, Labs &amp; 2-Page MD Export</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Check arterial <strong>PWV</strong> in your native Withings app, check <strong>VO&#8322;max</strong> in Apple Health/Garmin,
-            and type quarterly labs straight into <strong>Page 2 of your Fillable PDF</strong> to email or print a crisp 2-page report for
-            your clinician.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 4: FOUNDING READER WAITLIST (GOOGLE SHEETS + APPS SCRIPT)
-    ========================================================================== -->
-    <section id="waitlist" class="scroll-mt-24">
-      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-5 bg-certNavy text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-              In Development • Optional Future Companion
-            </span>
-            <h2 class="text-2xl font-extrabold tracking-tight leading-snug">
-              Join the Founding Reader Waitlist
-            </h2>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              A dedicated, local-first standalone <strong class="text-white">CERT Life™ Companion App</strong> (automating
-              onboarding safety filters, daily checklists, wearable HRV/workout syncing, Lane A Canopy Sync prompts, guided
-              WBV &rarr; PBM timers, and 1-tap Physician PDF exports) is currently in development.
-            </p>
-            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 leading-relaxed">
-              <strong class="text-white block mb-1">Honest Status Notice:</strong>
-              This book and your 11-page Fillable PDF Toolkit are <strong>100% complete on their own</strong>. The mobile app
-              is not yet released and no launch date is guaranteed. Registered Founding Readers will be notified first and offered
-              priority book-buyer access <em>if and when</em> the standalone app launches.
-            </div>
-          </div>
-
-          <div class="text-[11px] text-slate-400">
-            Zero spam. Used strictly for Toolkit updates &amp; Founding Reader app-launch invitations.
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 p-6 sm:p-8">
-          <form
-            id="waitlist-form"
-            name="cert-life-founding-readers"
-            method="POST"
-            class="space-y-4"
-            novalidate
-          >
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="reader-name" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  First Name <span class="text-rose-600">*</span>
-                </label>
-                <input
-                  id="reader-name"
-                  name="firstName"
-                  type="text"
-                  required
-                  autocomplete="given-name"
-                  placeholder="Alex"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
-                />
-              </div>
-
-              <div>
-                <label for="reader-email" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Email Address <span class="text-rose-600">*</span>
-                </label>
-                <input
-                  id="reader-email"
-                  name="email"
-                  type="email"
-                  required
-                  autocomplete="email"
-                  placeholder="you@example.com"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="reader-platform" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Primary Phone / Wearable Ecosystem
-                </label>
-                <select
-                  id="reader-platform"
-                  name="platform"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
-                >
-                  <option value="ios_apple">iPhone / Apple Watch / Apple Health</option>
-                  <option value="android_hc">Android / Health Connect</option>
-                  <option value="oura_garmin_whoop">Oura Ring / Garmin / Whoop</option>
-                  <option value="paper_zero_wearable">Paper / Fillable PDF (Zero Wearables)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="book-format" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Book Edition Purchased
-                </label>
-                <select
-                  id="book-format"
-                  name="bookFormat"
-                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-certTeal focus:border-certTeal"
-                >
-                  <option value="paperback">Paperback / Hardcover</option>
-                  <option value="kindle">Kindle eBook</option>
-                  <option value="both">Both Print &amp; Digital</option>
-                </select>
-              </div>
-            </div>
-
-            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
-              <input
-                id="reader-consent"
-                name="consent"
-                type="checkbox"
-                required
-                class="mt-0.5 rounded border-slate-300 text-certTeal focus:ring-certTeal accent-certTeal"
-              />
-              <span>
-                Notify me about updated printable toolkit releases and Founding Reader priority access if and when the
-                standalone <em>CERT Life™ Companion App</em> launches.
-              </span>
-            </label>
-
-            <div id="waitlist-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-800"></div>
-
-            <button
-              id="waitlist-submit-btn"
-              type="submit"
-              class="w-full py-3.5 px-6 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-sm transition cursor-pointer"
-            >
-              Register as a Founding Reader
-            </button>
-          </form>
-
-          <div id="waitlist-success" class="hidden py-6 text-center space-y-3">
-            <div class="w-12 h-12 rounded-full bg-emerald-100 text-certForest mx-auto flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            <!-- Automatic Vector Fallback if cert-life-logo.jpg is not yet placed alongside index.html -->
+            <div id="hero-logo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-5 space-y-3">
+              <svg viewBox="0 0 120 120" class="w-32 h-32" aria-hidden="true">
+                <path d="M26 22 A48 48 0 0 1 94 22" fill="none" stroke="#5BC0BE" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M98 26 A48 48 0 0 1 98 94" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M94 98 A48 48 0 0 1 26 98" fill="none" stroke="#D9B45A" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M22 94 A48 48 0 0 1 22 26" fill="none" stroke="#E59A3C" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="26" y1="26" x2="94" y2="94" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2" />
+                <line x1="94" y1="26" x2="26" y2="94" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2" />
+                <path d="M60 16 V32 M60 27 L47 38 M60 27 L73 38 M53 33 L49 44 M67 33 L71 44" fill="none" stroke="#5BC0BE" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M88 73 V55 M88 61 C88 53 96 49 101 51 C99 57 94 61 88 61 Z M88 63 C88 56 80 54 76 56 C78 61 82 63 88 63 Z" fill="#34D399" />
+                <path d="M60 98 V87 M60 88 C54 83 54 77 60 72 C66 77 66 83 60 88 Z M60 88 C51 86 47 81 49 77 C53 78 57 82 60 88 Z M60 88 C69 86 73 81 71 77 C67 78 63 82 60 88 Z" fill="#D9B45A" />
+                <ellipse cx="29" cy="52" rx="5" ry="2.6" transform="rotate(-35 29 52)" fill="#E59A3C" />
+                <ellipse cx="37" cy="63" rx="4.5" ry="2.4" transform="rotate(25 37 63)" fill="#E59A3C" />
+                <ellipse cx="28" cy="70" rx="4" ry="2.2" transform="rotate(-20 28 70)" fill="#E59A3C" />
               </svg>
+              <div class="leading-tight">
+                <div class="text-[11px] font-semibold tracking-[0.25em] text-[#D9B45A] text-left">THE</div>
+                <div class="text-xl font-extrabold tracking-tight text-white">CERT <span class="font-normal text-[#D9B45A]">LIFE</span></div>
+                <div class="text-xs font-bold tracking-[0.18em] text-[#D9B45A]">PROTOCOL™</div>
+              </div>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">You&rsquo;re on the Founding Reader List!</h3>
-            <p id="waitlist-success-detail" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-              Thank you for reading <em>The CERT Life Protocol™</em>. We&rsquo;ll reach out first with priority book-buyer
-              access if and when the standalone Companion App releases.
-            </p>
-            <button
-              type="button"
-              onclick="resetWaitlistForm()"
-              class="text-xs font-bold text-certTeal hover:underline pt-1 cursor-pointer"
-            >
-              Register another email
-            </button>
           </div>
         </div>
       </div>
@@ -714,7 +302,18 @@
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs text-slate-500 leading-relaxed">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-        <div class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certlife.info)</div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-[#252F42] border border-amber-400/35 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-5 h-5" aria-hidden="true">
+              <path d="M16 14 A24 24 0 0 1 48 14" fill="none" stroke="#5BC0BE" stroke-width="3" stroke-linecap="round" />
+              <path d="M50 16 A24 24 0 0 1 50 48" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" />
+              <path d="M48 50 A24 24 0 0 1 16 50" fill="none" stroke="#D9B45A" stroke-width="3" stroke-linecap="round" />
+              <path d="M14 48 A24 24 0 0 1 14 16" fill="none" stroke="#E59A3C" stroke-width="3" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="3" fill="#D9B45A" />
+            </svg>
+          </span>
+          <span class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certlife.info)</span>
+        </div>
         <div>&copy; 2026 Jacob Rivera. All rights reserved.</div>
       </div>
 
