@@ -28,7 +28,7 @@
   ==============================================================================
   1. Upload this file as `index.html` to the root of your public GitHub repo.
   2. Upload your logo and two PDFs right alongside `index.html` in the exact same root:
-       - cert-life-logo.jpg
+       - cert-life-logo.jpg (or .jpeg / .png)
        - CERT_Life_Fillable_Toolkit_Pack_Letter.pdf
        - CERT_Life_AppendixA_Physician_Briefing_2Page.pdf
   3. Enable GitHub Pages (main / root) + custom domain `certlife.info` + Enforce HTTPS.
@@ -103,26 +103,20 @@
       <!-- Brand Identity + 4-Phase Cyclic Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-10 h-10 rounded-xl bg-[#252F42] flex items-center justify-center shadow-sm border border-amber-400/40 overflow-hidden shrink-0">
-          <!-- Crisp 4-Quadrant Emblem Matching cert-life-logo.jpg (Roots, Sprout, Bloom, Leaves) -->
-          <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
-            <!-- Outer & Inner Segmented Phase Rings -->
-            <path d="M16 14 A24 24 0 0 1 48 14" fill="none" stroke="#5BC0BE" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M50 16 A24 24 0 0 1 50 48" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M48 50 A24 24 0 0 1 16 50" fill="none" stroke="#D9B45A" stroke-width="2.2" stroke-linecap="round" />
-            <path d="M14 48 A24 24 0 0 1 14 16" fill="none" stroke="#E59A3C" stroke-width="2.2" stroke-linecap="round" />
-            <!-- Diagonal Quadrant Dividers -->
-            <line x1="16" y1="16" x2="48" y2="48" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.4" />
-            <line x1="48" y1="16" x2="16" y2="48" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.4" />
-            <!-- Top: Teal Roots -->
-            <path d="M32 11 V18 M32 16 L26 21 M32 16 L38 21 M29 19 L27 24 M35 19 L37 24" fill="none" stroke="#5BC0BE" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Right: Green Sprout -->
-            <path d="M47 38 V30 M47 33 C47 29 51 27 53 28 C52 31 50 33 47 33 Z M47 34 C47 30 43 29 41 30 C42 33 44 34 47 34 Z" fill="#34D399" stroke="#34D399" stroke-width="1.2" stroke-linejoin="round" />
-            <!-- Bottom: Gold Lotus Bloom -->
-            <path d="M32 52 V46 M32 47 C29 44 29 41 32 39 C35 41 35 44 32 47 Z M32 47 C27 46 25 43 26 41 C28 42 30 44 32 47 Z M32 47 C37 46 39 43 38 41 C36 42 34 44 32 47 Z" fill="#D9B45A" stroke="#D9B45A" stroke-width="1" stroke-linejoin="round" />
-            <!-- Left: Amber-Orange Falling Leaves -->
-            <ellipse cx="16" cy="28" rx="2.6" ry="1.4" transform="rotate(-35 16 28)" fill="#E59A3C" />
-            <ellipse cx="20" cy="34" rx="2.4" ry="1.3" transform="rotate(25 20 34)" fill="#E59A3C" />
-            <ellipse cx="15" cy="37" rx="2.1" ry="1.2" transform="rotate(-20 15 37)" fill="#E59A3C" />
+          <!-- Real logo emblem (automatically revealed once logo image loads) -->
+          <img
+            id="nav-brand-logo"
+            src=""
+            alt="The CERT Life Protocol™ Emblem"
+            class="hidden w-full h-full object-cover object-[50%_24%] scale-[1.55]"
+          />
+          <!-- Clean minimalist 4-phase ring fallback -->
+          <svg id="nav-logo-fallback" viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+            <path d="M16 14 A24 24 0 0 1 48 14" fill="none" stroke="#5BC0BE" stroke-width="4" stroke-linecap="round" />
+            <path d="M50 16 A24 24 0 0 1 50 48" fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round" />
+            <path d="M48 50 A24 24 0 0 1 16 50" fill="none" stroke="#D9B45A" stroke-width="4" stroke-linecap="round" />
+            <path d="M14 48 A24 24 0 0 1 14 16" fill="none" stroke="#E59A3C" stroke-width="4" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="4" fill="#D9B45A" />
           </svg>
         </div>
         <div>
@@ -212,35 +206,31 @@
           </p>
         </div>
 
-        <!-- Official Brand Logo Card (Trims top seam cleanly + automatic SVG fallback before image upload) -->
+        <!-- Official Brand Logo Card (Auto-detects .jpg / .jpeg / .png + clean typographic fallback) -->
         <div class="lg:col-span-4 flex justify-center lg:justify-end">
-          <div class="w-56 sm:w-64 lg:w-full max-w-[270px] aspect-square rounded-2xl bg-[#252F42] border border-amber-300/35 shadow-2xl overflow-hidden flex items-center justify-center p-1">
+          <div class="w-56 sm:w-64 lg:w-full max-w-[270px] aspect-square rounded-2xl bg-[#252F42] border border-amber-300/35 shadow-2xl overflow-hidden flex items-center justify-center">
             <img
               id="hero-brand-logo"
-              src="./cert-life-logo.jpg"
+              src=""
               alt="The CERT Life Protocol™ Official 4-Phase Cyclic Emblem"
-              class="w-full h-full object-cover object-bottom scale-[1.07] rounded-xl"
-              onerror="this.classList.add('hidden'); document.getElementById('hero-logo-fallback').classList.remove('hidden');"
+              class="hidden w-full h-full object-cover object-bottom origin-bottom scale-[1.05]"
             />
-            <!-- Automatic Vector Fallback if cert-life-logo.jpg is not yet placed alongside index.html -->
-            <div id="hero-logo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-center p-5 space-y-3">
-              <svg viewBox="0 0 120 120" class="w-32 h-32" aria-hidden="true">
-                <path d="M26 22 A48 48 0 0 1 94 22" fill="none" stroke="#5BC0BE" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M98 26 A48 48 0 0 1 98 94" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M94 98 A48 48 0 0 1 26 98" fill="none" stroke="#D9B45A" stroke-width="3.2" stroke-linecap="round" />
-                <path d="M22 94 A48 48 0 0 1 22 26" fill="none" stroke="#E59A3C" stroke-width="3.2" stroke-linecap="round" />
-                <line x1="26" y1="26" x2="94" y2="94" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2" />
-                <line x1="94" y1="26" x2="26" y2="94" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="2" />
-                <path d="M60 16 V32 M60 27 L47 38 M60 27 L73 38 M53 33 L49 44 M67 33 L71 44" fill="none" stroke="#5BC0BE" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M88 73 V55 M88 61 C88 53 96 49 101 51 C99 57 94 61 88 61 Z M88 63 C88 56 80 54 76 56 C78 61 82 63 88 63 Z" fill="#34D399" />
-                <path d="M60 98 V87 M60 88 C54 83 54 77 60 72 C66 77 66 83 60 88 Z M60 88 C51 86 47 81 49 77 C53 78 57 82 60 88 Z M60 88 C69 86 73 81 71 77 C67 78 63 82 60 88 Z" fill="#D9B45A" />
-                <ellipse cx="29" cy="52" rx="5" ry="2.6" transform="rotate(-35 29 52)" fill="#E59A3C" />
-                <ellipse cx="37" cy="63" rx="4.5" ry="2.4" transform="rotate(25 37 63)" fill="#E59A3C" />
-                <ellipse cx="28" cy="70" rx="4" ry="2.2" transform="rotate(-20 28 70)" fill="#E59A3C" />
+            <!-- Clean Minimalist Fallback shown only if no logo image file is found on the server -->
+            <div id="hero-logo-fallback" class="w-full h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
+              <svg viewBox="0 0 120 120" class="w-28 h-28" aria-hidden="true">
+                <path d="M26 22 A48 48 0 0 1 94 22" fill="none" stroke="#5BC0BE" stroke-width="5" stroke-linecap="round" />
+                <path d="M98 26 A48 48 0 0 1 98 94" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" />
+                <path d="M94 98 A48 48 0 0 1 26 98" fill="none" stroke="#D9B45A" stroke-width="5" stroke-linecap="round" />
+                <path d="M22 94 A48 48 0 0 1 22 26" fill="none" stroke="#E59A3C" stroke-width="5" stroke-linecap="round" />
+                <path d="M36 33 A34 34 0 0 1 84 33" fill="none" stroke="#5BC0BE" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M87 36 A34 34 0 0 1 87 84" fill="none" stroke="#34D399" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M84 87 A34 34 0 0 1 36 87" fill="none" stroke="#D9B45A" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M33 84 A34 34 0 0 1 33 36" fill="none" stroke="#E59A3C" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="60" cy="60" r="5" fill="#D9B45A" />
               </svg>
               <div class="leading-tight">
                 <div class="text-[11px] font-semibold tracking-[0.25em] text-[#D9B45A] text-left">THE</div>
-                <div class="text-xl font-extrabold tracking-tight text-white">CERT <span class="font-normal text-[#D9B45A]">LIFE</span></div>
+                <div class="text-2xl font-extrabold tracking-tight text-white">CERT <span class="font-normal text-[#D9B45A]">LIFE</span></div>
                 <div class="text-xs font-bold tracking-[0.18em] text-[#D9B45A]">PROTOCOL™</div>
               </div>
             </div>
@@ -250,7 +240,454 @@
     </section>
 
     <!-- =========================================================================
-         SECTION 5: QUICK SAFETY EXCLUSIONS REMINDER
+         SECTION 1: WHAT YOU ACTUALLY DO (2-MINUTE SIMPLE OVERVIEW)
+    ========================================================================== -->
+    <section id="simple-overview" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-certTeal">Zero Jargon • Plain English</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-certNavy">
+          What You Actually Do (2-Minute Simple Overview)
+        </h2>
+        <p class="font-serif text-base text-slate-600 max-w-3xl leading-relaxed">
+          The full manual shows you what is under the hood so you can trust the engineering—just like an airplane manual—but
+          <strong class="font-sans font-semibold text-slate-900">you do not need to be an engineer to enjoy the flight.</strong>
+          Once you run six quick 15-minute batch-prep blocks, daily meal assembly takes <strong class="font-sans font-semibold text-slate-900">under 20 minutes a day</strong>.
+        </p>
+      </div>
+
+      <!-- 3 Quick Reassurance Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">1. No Day-to-Day Doctor Needed</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Generally healthy adults simply hand our 2-page briefing sheet to their doctor at a routine checkup and baseline blood draw.
+            The strict supervision gates in the book simply protect people managing serious existing medical conditions.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">2. No Gadgets or Paid Apps Needed</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Roughly <strong>80% of the benefit</strong> comes from ordinary grocery food, five kitchen tools (pressure cooker, jars, glass containers),
+            basic vitamins, morning sunlight, movement, and cool sleep. Wearables and light panels are 100% optional.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">3. Not 365 Days a Year</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            You run this calm 14-day rhythm <strong>once a season</strong> (four times a year), and then live normally and joyfully
+            for the next <strong>ten weeks</strong> between cycles—no rigid daily timers or food obsession.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6-Card Everyday Timeline -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Days &minus;2 &amp; &minus;1</span>
+            <span class="text-[11px] font-semibold text-slate-400">15-Min Head Start</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Simple Kitchen Setup</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Soak dry lentils/chickpeas in cool lemon water, move them to sprouting jars, and steam sweet potatoes &amp; black rice to chill in the fridge.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-900">Days 1&ndash;2 • Phase I: Clear</span>
+            <span class="text-[11px] font-semibold text-orange-700">Light Reset</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Savory Avocado Bowls &amp; Easy Walks</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Morning sunlight + easy 45-min walk. Eat two rich, filling savory plant meals (avocado bowls, gazpacho, steamed squash, berries, EVOO)—<em>or 3 hearty normal meals on the Zero-Starvation Track!</em>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-teal-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-certTeal">Days 3&ndash;5 • Phase II: Prime</span>
+            <span class="text-[11px] font-semibold text-certTeal">Nourish</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Back to 100% Full, Vibrant Meals</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Warm up your pre-cooked sprouted lentils, chilled sweet potatoes/rice, and steamed veggies in 15 minutes with olive oil, seeds, and lemon. Take your morning vitamin pack.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blue-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-certSlateBlue">Days 6&ndash;7 • Phase III: Consolidate</span>
+            <span class="text-[11px] font-semibold text-certSlateBlue">48-Hr Breather</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Guilt-Free Rest &amp; Deep Cool Sleep</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>No hard workouts and no cold plunges.</strong> Enjoy cozy, gut-friendly meals (steamed tempeh, warm white miso soup, cinnamon poached apples, oats), finish dinner early, and sleep deeply.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-certForest">Days 8&ndash;14 • Phase IV: Rebuild</span>
+            <span class="text-[11px] font-semibold text-certForest">Get Strong</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Lift 3&ndash;4&times; &amp; High-Protein Comfort Meals</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Do 3 or 4 strength workouts (skip ice baths for 6&ndash;8 hours after lifting). Eat generous, smooth-digesting high-protein meals (creamy split lentil stews, tofu/tempeh bowls, shakes, or optional soft-poached eggs).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Days 15+ • Maintenance</span>
+            <span class="text-[11px] font-semibold text-amber-800">Live Your Life</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-slate-900">Put the Schedule Away</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Enjoy normal, relaxed whole-food meals with friends and family for the next 2 to 10 weeks—keeping just the easy habits you genuinely love until the next season rolls around.
+          </p>
+        </div>
+      </div>
+
+      <!-- Expandable 5 Everyday Rules & Zero Perfectionism Drawer -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <details class="group">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">The Only 5 Everyday Rules &amp; Built-In &ldquo;Listen to Your Body&rdquo; Escape Hatches</h3>
+              <p class="text-xs text-slate-500">Tap to see the 5 kitchen/sleep habits that do 80% of the work + zero-perfectionism rules</p>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 mt-4 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+            <div class="space-y-2">
+              <div class="font-extrabold text-certTeal uppercase tracking-wider text-[11px]">The 5 Rules That Do 80% of the Work</div>
+              <ul class="space-y-1.5 list-disc pl-4">
+                <li><strong>Cook gently:</strong> Steam, pressure-cook, poach, or stew instead of charring; drizzle olive oil <em>after</em> cooking.</li>
+                <li><strong>Prep in small batches:</strong> Soak dry beans cool, pressure-cook them, and chill cooked sweet potatoes &amp; rice in the fridge.</li>
+                <li><strong>Follow the 4-beat rhythm:</strong> 2 light days &rarr; 3 nourishing days &rarr; 2 rest days &rarr; 7 strength days &rarr; weeks off.</li>
+                <li><strong>Move in the right order:</strong> Easy walks early, true rest mid-cycle, strength in Week 2 (no ice baths right after lifting).</li>
+                <li><strong>Protect your nights:</strong> Morning outdoor light, dim evening lights, cool bedroom (63&ndash;66 &deg;F), phone in Airplane Mode across the room.</li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <div class="font-extrabold text-certForest uppercase tracking-wider text-[11px]">Zero Perfectionism Escape Hatches</div>
+              <ul class="space-y-1.5 list-disc pl-4">
+                <li><strong>Shaky or dizzy on Day 1 or 2?</strong> Sip electrolytes; if it doesn&rsquo;t pass in 15 min, eat a normal Day 3 meal and keep going.</li>
+                <li><strong>Slept terribly or feeling run-down?</strong> Take a calm rest day and skip any hard workout or light session.</li>
+                <li><strong>Caught a cold or sudden travel?</strong> Pause the cycle, eat comforting whole foods, and restart fresh once you feel great.</li>
+                <li><strong>Birthday dinner during Week 2?</strong> Enjoy it with zero guilt, take a 15-minute walk afterward, and resume cleanly at breakfast.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: 11-PAGE INTERACTIVE FILLABLE & PRINTABLE PDF TOOLKIT
+    ========================================================================== -->
+    <section id="toolkit" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-certTeal">Appendix A &ndash; D Downloads • Free &amp; Instant</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-certNavy">
+          Your 11-Page Interactive Fillable &amp; Printable PDF Toolkit
+        </h2>
+        <p class="font-serif text-base text-slate-600 max-w-3xl leading-relaxed">
+          Formatted to standard <strong>8.5&quot; &times; 11&quot; US Letter</strong> with real clickable checkboxes and typeable form fields—so
+          you never have to write inside your paperback or squint at tables on a Kindle screen.
+        </p>
+      </div>
+
+      <!-- Two Primary Download Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Main 11-Page Toolkit Pack -->
+        <div class="md:col-span-7 bg-white rounded-2xl border-2 border-certTeal/25 p-6 shadow-md flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-50 text-certTeal text-[11px] font-bold uppercase tracking-wider">
+              Complete Bundle • 11 Interactive Pages
+            </div>
+            <h3 class="text-xl font-extrabold text-certNavy">CERT Life™ Fillable Toolkit Pack (US Letter)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Includes Pages 1&ndash;2 (2-Page Physician Briefing Sheet &amp; 4-Quarter Lab Grid), Page 3 (Safety Tripwires &amp; Drug Interactions Card),
+              Page 4 (6-Aisle Grocery Checklist), Page 5 (Batch-Prep &amp; 14-Day Tracker), Page 6 (16-Day Fill-In Wall Calendar),
+              Page 7 (12-Month Seasonal Planner), Page 8 (Kitchen Chemistry &amp; 5-Dressing Fridge Sheet), Page 9 (Day &minus;4 Cofactor Map),
+              Page 10 (14-Day Biometric Log), and Page 11 (Post-Day 14 Debrief Card).
+            </p>
+            <p class="text-[11px] font-mono text-slate-400 break-all">File: CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</p>
+          </div>
+          <div>
+            <a
+              id="primary-toolkit-link"
+              href="./CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
+              download="CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-md transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              Download 11-Page Fillable PDF Toolkit
+            </a>
+          </div>
+        </div>
+
+        <!-- Standalone 2-Page Physician Briefing Sheet -->
+        <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-certIndigo text-[11px] font-bold uppercase tracking-wider">
+              Appendix A Standalone • 2 Pages
+            </div>
+            <h3 class="text-xl font-extrabold text-certNavy">2-Page Physician Briefing Sheet &amp; Lab Grid</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Share cleanly with your MD, DO, NP, or PA before Cycle #1 and at quarterly follow-ups. Summarizes the 4-phase rhythm,
+              OTC cofactor ranges, medication interactions, specialist exclusions, and your fillable 4-quarter lab progress table.
+            </p>
+            <p class="text-[11px] font-mono text-slate-400 break-all">File: CERT_Life_AppendixA_Physician_Briefing_2Page.pdf</p>
+          </div>
+          <div>
+            <a
+              id="physician-pdf-link"
+              href="./CERT_Life_AppendixA_Physician_Briefing_2Page.pdf"
+              download="CERT_Life_AppendixA_Physician_Briefing_2Page.pdf"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              Download 2-Page Physician PDF
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Instructions Tab Box -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">How to Open &amp; Fill on Your Device</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-device-tab="desktop" onclick="selectDeviceTab('desktop')" class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-certTeal text-white cursor-pointer">Desktop / Laptop</button>
+            <button type="button" data-device-tab="tablet" onclick="selectDeviceTab('tablet')" class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">iPad / Tablet</button>
+            <button type="button" data-device-tab="scribe" onclick="selectDeviceTab('scribe')" class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Kindle Scribe</button>
+            <button type="button" data-device-tab="printer" onclick="selectDeviceTab('printer')" class="device-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Home Printer</button>
+          </div>
+        </div>
+        <div id="device-tab-content" class="text-xs text-slate-600 leading-relaxed">
+          <p><strong>Windows, Mac &amp; Chromebook:</strong> Open <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code> directly in <strong>Chrome, Edge, Safari, macOS Preview, or Adobe Acrobat Reader</strong>. Click checkboxes, type your dates and lab numbers, save a fresh copy (e.g., <em>Cycle1_Spring.pdf</em>), and email Pages 1&ndash;2 directly to your physician.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: 1-CLICK 14-DAY KITCHEN-PREP CALENDAR (.ICS) GENERATOR
+    ========================================================================== -->
+    <section id="calendar-gen" class="scroll-mt-20 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-certTeal">Apple Calendar • Google Calendar • Outlook</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-certNavy">
+          1-Click 14-Day Kitchen-Prep &amp; Phase Calendar Generator
+        </h2>
+        <p class="font-serif text-base text-slate-600 max-w-3xl leading-relaxed">
+          Pick your planned <strong>Day 1 Start Date</strong> and operating track below to download a single <code class="font-sans text-xs bg-slate-100 px-1.5 py-0.5 rounded">.ics</code>
+          calendar file containing all six 7:00 PM kitchen-prep reminders (Days &minus;2, &minus;1, 2, 5, 7, 10) plus your four phase transition anchors.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="cycle-start-date" class="block text-xs font-bold text-slate-700 mb-1.5">Day 1 Start Date (Phase I)</label>
+          <input
+            type="date"
+            id="cycle-start-date"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-certTeal"
+          />
+        </div>
+        <div>
+          <label for="cycle-track" class="block text-xs font-bold text-slate-700 mb-1.5">Operating Track</label>
+          <select
+            id="cycle-track"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-certTeal"
+          >
+            <option value="STANDARD">Standard Track (BMI &ge; 18.5)</option>
+            <option value="ZERO_STARVATION">Zero-Starvation Track (100%&ndash;125% kcal, No Fasting)</option>
+          </select>
+        </div>
+        <div>
+          <button
+            type="button"
+            onclick="downloadIcsCalendar()"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Download .ics Calendar
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Schedule Preview -->
+      <div class="space-y-2.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Cycle Schedule Preview</div>
+        <div id="schedule-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: 5-MINUTE DIY OWN-DEVICE SETUP GUIDE (APPENDIX D.2)
+    ========================================================================== -->
+    <section id="diy-setup" class="scroll-mt-20 space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-certTeal">Appendix D.2 • Zero Subscriptions</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-certNavy">
+          5-Minute DIY &ldquo;Run CERT Life™ App-Free&rdquo; Own-Device Guide
+        </h2>
+        <p class="font-serif text-base text-slate-600 max-w-3xl leading-relaxed">
+          Already own an Apple Watch, Oura Ring, Garmin, Whoop, Stelo/Lingo CGM, or smartphone? Run every closed-loop guardrail in under 60 seconds each morning using the native apps already on your phone.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="text-xs font-extrabold text-certTeal uppercase tracking-wider">1. HRV &amp; Resting Heart Rate (Guardrail 223)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Check your 3-day vs. 14-day trend directly inside <strong>Apple Health, Oura, Garmin Connect, or Whoop</strong> (never compare SDNN vs. RMSSD across brands). If 3-day HRV drops &gt; 15% or RHR rises &gt; +5 bpm, shift straight into restorative Phase IV nourishment. <em>(Lane A silver canopy users: log overnight in Airplane Mode, step outside each morning, and sync before starting.)</em>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="text-xs font-extrabold text-certTeal uppercase tracking-wider">2. Optional OTC CGM Trend (Guardrail 221)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            View curves straight inside the native <strong>Dexcom Stelo</strong> or <strong>Abbott Lingo</strong> app (faster than Apple Health&rsquo;s 1&ndash;3 hour sync lag). Ignore brief overnight arm-compression dips when you feel fine; exit Phase I early if daytime readings show &ldquo;Below 70&rdquo; (&lt; 75 Zero-Starvation) <em>paired with shakiness or lightheadedness</em>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div class="text-xs font-extrabold text-certTeal uppercase tracking-wider">3. Built-In Phone Clock Timers (WBV &rarr; PBM)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Save two presets in your phone&rsquo;s Clock app: <strong>7:00 &mdash; Mechanical Primer</strong> (optional 25&ndash;50 Hz) and <strong>18:00 &mdash; Quad-Band PBM</strong> (keep bare skin cool, &Delta;T &lt; 1.0 &deg;C). Take a 24-hour Recovery Pause if morning resting capillary lactate exceeds 2.0 mM (or &gt; 1.8 mM with unusual heavy-leg fatigue &mdash; Guardrail 222).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-sm space-y-3">
+          <div class="text-xs font-extrabold text-certForest uppercase tracking-wider">4. Phase IV 8-Hour Cold-Plunge Lockout (Guardrail 226)</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Right as you rack your last weight on Days 8, 10, 12, or 14, tell Siri or Google Assistant:
+            <strong class="text-slate-900">&ldquo;Set an 8-hour timer labeled Cold Plunge Lockout.&rdquo;</strong>
+          </p>
+          <button
+            type="button"
+            onclick="copyVoicePrompt()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-certForest text-xs font-bold transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy Exact Voice Command
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5: OPTIONAL FOUNDING READER APP WAITLIST (APPENDIX D.3)
+    ========================================================================== -->
+    <section id="waitlist" class="scroll-mt-20 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-certAmber">Optional • Appendix D.3</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-certNavy">
+          Founding Reader Waitlist (Optional Companion App in Development)
+        </h2>
+        <p class="font-serif text-base text-slate-600 max-w-3xl leading-relaxed">
+          <em>The CERT Life Protocol™</em> and your 11-page Fillable PDF Toolkit above are <strong>100% complete on their own today</strong>.
+          An optional standalone <em>CERT Life™ Companion App</em> (automating daily checklists, native wearable sync, guided timers, and 1-tap MD PDF exports)
+          is currently in development with no guaranteed release date. Join below to be notified first with priority book-buyer access if and when it launches.
+        </p>
+      </div>
+
+      <form id="waitlist-form" class="space-y-4 max-w-2xl" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reader-name" class="block text-xs font-bold text-slate-700 mb-1.5">First Name</label>
+            <input
+              type="text"
+              id="reader-name"
+              required
+              placeholder="Your first name"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-certTeal"
+            />
+          </div>
+          <div>
+            <label for="reader-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+            <input
+              type="email"
+              id="reader-email"
+              required
+              placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-certTeal"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reader-platform" class="block text-xs font-bold text-slate-700 mb-1.5">Primary Phone Platform</label>
+            <select
+              id="reader-platform"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-certTeal"
+            >
+              <option value="iOS (iPhone)">iOS (iPhone / Apple Watch)</option>
+              <option value="Android">Android (Health Connect)</option>
+              <option value="Both / Paper First">Both / Paper-First Reader</option>
+            </select>
+          </div>
+          <div>
+            <label for="book-format" class="block text-xs font-bold text-slate-700 mb-1.5">Book Edition</label>
+            <select
+              id="book-format"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-certTeal"
+            >
+              <option value="Paperback">Paperback (8.5&quot; &times; 11&quot;)</option>
+              <option value="Kindle eBook">Kindle eBook</option>
+              <option value="Both Editions">Both Paperback &amp; Kindle</option>
+              <option value="Exploring First">Exploring Before Buying</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+          <input type="checkbox" id="reader-consent" class="mt-0.5 rounded border-slate-300 text-certTeal focus:ring-certTeal" />
+          <span>Yes, notify me with Founding Reader updates and priority book-buyer access if and when the optional companion app launches. (Zero spam; unsubscribe anytime.)</span>
+        </label>
+
+        <div id="waitlist-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
+
+        <button
+          type="submit"
+          id="waitlist-submit-btn"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-certTeal hover:bg-certTealDark text-white font-bold text-sm shadow-sm transition cursor-pointer"
+        >
+          Register as a Founding Reader
+        </button>
+      </form>
+
+      <div id="waitlist-success" class="hidden max-w-2xl rounded-2xl bg-emerald-50 border border-emerald-200 p-5 space-y-3">
+        <div class="text-sm font-extrabold text-certForest">Registration Received!</div>
+        <p id="waitlist-success-detail" class="text-xs text-slate-700 leading-relaxed"></p>
+        <button
+          type="button"
+          onclick="resetWaitlistForm()"
+          class="text-xs font-bold text-certTeal hover:underline cursor-pointer"
+        >
+          Register another email
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 6: QUICK SAFETY EXCLUSIONS REMINDER
     ========================================================================== -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
       <details class="group">
@@ -278,16 +715,16 @@
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
             <strong class="text-slate-900 block mb-1">2. No DIY Unswitched Passive MuMetal Shields or Silver Canopies Sold as &ldquo;60 Hz Magnetic / HMF Chambers&rdquo;</strong>
-            Breathable ungrounded silver canopies block radiofrequency (RF, 35–50 dB) only—micron-thin silver fabric attenuates ~0% of 60 Hz magnetic fields (silver skin depth &delta; &approx; 8.2 mm) or Earth&rsquo;s DC geomagnetic field. Use free Step 1 cord distance (&ge; 1.5–2.0 m) for 60 Hz B-fields, and avoid DIY unswitched passive HMF wraps (paradoxical motor/lifespan harm in <em>Reed et al., Aging</em> Sept 2026).
+            Breathable ungrounded silver canopies block radiofrequency (RF, 35&ndash;50 dB) only&mdash;micron-thin silver fabric attenuates ~0% of 60 Hz magnetic fields (silver skin depth &delta; &approx; 8.2 mm) or Earth&rsquo;s DC geomagnetic field. Use free Step 1 cord distance (&ge; 1.5&ndash;2.0 m) for 60 Hz B-fields, and avoid DIY unswitched passive HMF wraps (paradoxical motor/lifespan harm in <em>Reed et al., Aging</em> Sept 2026).
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
             <strong class="text-slate-900 block mb-1">3. No Harsh FeSO&#8324; + Vit C, Unchelated Vit C in Iron-Overloaded Thalassemia/HFE, Routine Oral Copper Pills, or Acidic pH 2.5 Ascorbate</strong>
-            Avoid unbound ferrous sulfate pills with Vitamin C, avoid unchelated supplemental Vitamin C in iron-overloaded thalassemia (NTDT/TDT) or active hemochromatosis, skip routine oral copper pills atop plant diets (diet supplies ~2.5–4.5 mg/d Cu below EFSA&rsquo;s 5 mg/d UL; Wilson&rsquo;s: skip standard legume/seed menu &amp; GHK-Cu), and use moderate neutral-buffered ascorbate (250–500 mg/d; &le; 250 mg if stone-prone) and MAP.
+            Avoid unbound ferrous sulfate pills with Vitamin C, avoid unchelated supplemental Vitamin C in iron-overloaded thalassemia (NTDT/TDT) or active hemochromatosis, skip routine oral copper pills atop plant diets (diet supplies ~2.5&ndash;4.5 mg/d Cu below EFSA&rsquo;s 5 mg/d UL; Wilson&rsquo;s: skip standard legume/seed menu &amp; GHK-Cu), and use moderate neutral-buffered ascorbate (250&ndash;500 mg/d; &le; 250 mg if stone-prone) and MAP.
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
             <strong class="text-slate-900 block mb-1">4. Separate Cold From Phase IV Lifting &amp; Protect Vulnerable States</strong>
-            Pause cold immersion for 6–8 hours after Phase IV resistance training, and never run unsupervised caloric fasting during
-            pregnancy/nursing, low BMI (&lt; 18.5), frailty, eating-disorder history, active cancer, Stage 3–5 CKD (eGFR &lt; 60),
+            Pause cold immersion for 6&ndash;8 hours after Phase IV resistance training, and never run unsupervised caloric fasting during
+            pregnancy/nursing, low BMI (&lt; 18.5), frailty, eating-disorder history, active cancer, Stage 3&ndash;5 CKD (eGFR &lt; 60),
             moderate-to-severe thalassemia (NTDT/TDT), or insulin/sulfonylurea/SGLT2i-treated diabetes.
           </div>
         </div>
@@ -349,16 +786,69 @@
      * =========================================================================
      */
     const CONFIG = {
-      // Relative URLs work automatically when both PDFs sit in the same GitHub folder as index.html
+      // Exact filenames expected in the same GitHub root folder as index.html (case-sensitive!)
       fillableToolkitUrl: './CERT_Life_Fillable_Toolkit_Pack_Letter.pdf',
       physicianSheetUrl: './CERT_Life_AppendixA_Physician_Briefing_2Page.pdf',
+
+      // Auto-tried in order so .jpg, .jpeg, .png, or Windows double-extension files all load cleanly
+      logoCandidates: [
+        './cert-life-logo.jpg',
+        './cert-life-logo.jpeg',
+        './cert-life-logo.jpg.jpeg',
+        './cert-life-logo.png',
+        './cert-life-logo.JPG',
+        './cert-life-logo.JPEG'
+      ],
 
       // Live Google Apps Script Web App URL (saves unlimited signups straight to Google Sheets)
       waitlistEndpoint: 'https://script.google.com/macros/s/AKfycby5toKppein2-unJ9Njy9C4_Dr_5q_Y-8VtB_vRSmdvg4y075DYGQHhc2qCKAivMS9UsA/exec'
     };
 
+    /**
+     * Probes common logo filename/extension variants in order and reveals the real
+     * logo in the hero card, navbar icon, and browser favicon as soon as one loads.
+     */
+    function loadBrandLogo(index = 0) {
+      try {
+        if (!CONFIG.logoCandidates || index >= CONFIG.logoCandidates.length) return;
+        const candidateUrl = CONFIG.logoCandidates[index];
+        const probe = new Image();
+
+        probe.onload = () => {
+          const heroImg = document.getElementById('hero-brand-logo');
+          const heroFallback = document.getElementById('hero-logo-fallback');
+          const navImg = document.getElementById('nav-brand-logo');
+          const navFallback = document.getElementById('nav-logo-fallback');
+
+          if (heroImg && heroFallback) {
+            heroImg.src = candidateUrl;
+            heroImg.classList.remove('hidden');
+            heroFallback.classList.add('hidden');
+          }
+          if (navImg && navFallback) {
+            navImg.src = candidateUrl;
+            navImg.classList.remove('hidden');
+            navFallback.classList.add('hidden');
+          }
+
+          const iconLink = document.querySelector('link[rel="icon"]');
+          if (iconLink) iconLink.setAttribute('href', candidateUrl);
+        };
+
+        probe.onerror = () => {
+          loadBrandLogo(index + 1);
+        };
+
+        probe.src = candidateUrl;
+      } catch (err) {
+        console.error('Brand logo loader error:', err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       try {
+        loadBrandLogo(0);
+
         ['hero-download-btn', 'primary-toolkit-link'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.setAttribute('href', CONFIG.fillableToolkitUrl);
@@ -416,9 +906,9 @@
     -------------------------------------------------------------------------- */
     const DEVICE_GUIDES = {
       desktop:
-        '<p><strong>Windows, Mac &amp; Chromebook:</strong> Open <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code> directly in <strong>Chrome, Edge, Safari, macOS Preview, or Adobe Acrobat Reader</strong>. Click checkboxes, type your dates and lab numbers, save a fresh copy (e.g., <em>Cycle1_Spring.pdf</em>), and email Pages 1–2 directly to your physician.</p>',
+        '<p><strong>Windows, Mac &amp; Chromebook:</strong> Open <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code> directly in <strong>Chrome, Edge, Safari, macOS Preview, or Adobe Acrobat Reader</strong>. Click checkboxes, type your dates and lab numbers, save a fresh copy (e.g., <em>Cycle1_Spring.pdf</em>), and email Pages 1&ndash;2 directly to your physician.</p>',
       tablet:
-        '<p><strong>iPad &amp; Android Tablets:</strong> Tap the download link to save into <strong>Apple Files, GoodNotes, Notability, or Adobe Acrobat</strong>. Type cleanly with your keyboard or write directly over the 16-Day Wall Calendar and Biometric Log with an Apple Pencil or stylus, then export Pages 1–2 to email your doctor.</p>',
+        '<p><strong>iPad &amp; Android Tablets:</strong> Tap the download link to save into <strong>Apple Files, GoodNotes, Notability, or Adobe Acrobat</strong>. Type cleanly with your keyboard or write directly over the 16-Day Wall Calendar and Biometric Log with an Apple Pencil or stylus, then export Pages 1&ndash;2 to email your doctor.</p>',
       scribe:
         '<p><strong>Kindle Scribe:</strong> Standard Kindle eBooks cannot run interactive forms or export clean PDFs. Instead, send <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">CERT_Life_Fillable_Toolkit_Pack_Letter.pdf</code> to your Kindle Scribe via <strong>Send-to-Kindle, Google Drive, or OneDrive</strong>. Check boxes and handwrite directly on every sheet with your stylus, then export your marked-up PDF straight to email.</p>',
       printer:
@@ -752,7 +1242,6 @@
 
         try {
           if (CONFIG.waitlistEndpoint) {
-            // Uses text/plain to bypass CORS preflight (required for Google Apps Script Web Apps)
             const response = await fetch(CONFIG.waitlistEndpoint, {
               method: 'POST',
               redirect: 'follow',
@@ -773,7 +1262,6 @@
               throw new Error('Server returned status ' + response.status);
             }
 
-            // Verify JSON status if Apps Script returned a structured error
             try {
               const result = await response.json();
               if (result && result.status === 'error') {
@@ -793,10 +1281,7 @@
               firstName.replace(/[<>]/g, '') +
               '</strong>! Your email (<strong>' +
               email.replace(/[<>]/g, '') +
-              '</strong>) is registered. We&rsquo;ll reach out first with priority book-buyer access if and when the standalone <em>CERT Life™ Companion App</em> launches.' +
-              (CONFIG.waitlistEndpoint
-                ? ''
-                : '<span class="block mt-2 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">Preview Mode Note: Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>) into <code>CONFIG.waitlistEndpoint</code> inside <code>index.html</code> so signups save to your Google Sheet.</span>');
+              '</strong>) is registered. We&rsquo;ll reach out first with priority book-buyer access if and when the standalone <em>CERT Life™ Companion App</em> launches.';
           }
           successBox.classList.remove('hidden');
           showToast('Founding Reader registration received!');
