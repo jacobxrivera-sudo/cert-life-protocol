@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://certlife.info/cert-life-logo.jpg" />
 
-  <!-- Entity Verification Structured Data (Links certlife.info <-> YouTube @certlife) -->
+  <!-- Entity Verification Structured Data (Links certlife.info <-> YouTube @certlife & Amazon Book) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +41,8 @@
           "name": "Jacob Rivera"
         },
         "sameAs": [
-          "https://www.youtube.com/@certlife"
+          "https://www.youtube.com/@certlife",
+          "https://www.amazon.com/dp/B0HTKC88MP"
         ]
       },
       {
@@ -69,9 +70,9 @@
   3. Enable GitHub Pages (main / root) + custom domain `certlife.info` + Enforce HTTPS.
   4. Your deployed Google Apps Script Web App URL (ending in `/exec`) is preserved
      verbatim inside `CONFIG.waitlistEndpoint` near the bottom of this file.
-  5. YouTube Entity Sync: `https://www.youtube.com/@certlife` is wired into the
-     JSON-LD `sameAs` block above and linked cleanly in the footer. Once Video 1
-     (Channel Trailer) is published, you can promote it to a homepage embed.
+  5. Cross-Platform Links: Both `https://www.youtube.com/@certlife` and your Amazon
+     book page (`https://www.amazon.com/dp/B0HTKC88MP`) are wired into the JSON-LD
+     `sameAs` block above, the Hero CTA, and the Footer.
   ==============================================================================
   -->
 
@@ -211,21 +212,22 @@
           </h1>
 
           <p class="font-serif text-base sm:text-lg text-teal-50/95 leading-relaxed">
-            Grounded in medical science and built to pair with <strong class="font-sans font-semibold text-white">routine blood work, biometrics, and physician collaboration</strong>
-            (wearables supported, yet optional), everything you need to run your 4-phase, 14-day metabolic state-machine
-            (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild) and its <strong class="font-sans font-semibold text-white">12 real-world collisions solved</strong>
+            Translating frontier systems biology into daily precision, CERT Life™ is built by default to pair
+            <strong class="font-sans font-semibold text-white">periodic blood work, wearable biometrics, and confident physician collaboration</strong>—with
+            a clean Paper-First adapted simplification if you prefer zero gadgets. Everything you need to run your 4-phase, 14-day metabolic
+            state-machine (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild) and its <strong class="font-sans font-semibold text-white">12 real-world collisions solved</strong>
             is ready immediately—100% standalone with no mandatory app or subscription, including your
             <strong class="font-sans font-semibold text-white">11-page Interactive Fillable &amp; Printable PDF Toolkit</strong>,
             a 1-click <strong class="font-sans font-semibold text-white">Kitchen-Prep Calendar Generator</strong>, and your
             <strong class="font-sans font-semibold text-white">5-Minute DIY Own-Device Guide</strong>.
           </p>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-wrap gap-3 pt-2">
             <a
               id="hero-download-btn"
               href="./CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
               download="CERT_Life_Fillable_Toolkit_Pack_Letter.pdf"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg transition"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg transition"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
@@ -233,10 +235,21 @@
               Download 11-Page Fillable PDF Toolkit
             </a>
             <a
-              href="#waitlist"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition"
+              href="https://www.amazon.com/dp/B0HTKC88MP"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-certNavy hover:bg-teal-50 font-bold text-sm shadow-md transition"
             >
-              Join Founding Reader App Waitlist
+              <svg class="w-4 h-4 text-certTeal" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Get the Book on Amazon
+            </a>
+            <a
+              href="#waitlist"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition"
+            >
+              Join App Waitlist
             </a>
           </div>
 
@@ -294,20 +307,20 @@
         </p>
       </div>
 
-      <!-- 3 Quick Reassurance & Precision Cards -->
+      <!-- 3 Quick Precision & Reassurance Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">1. Lab-Guided &amp; Doctor-Ready</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">1. Default: Labs &amp; Doctor Partnership</div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Built to pair seamlessly with <strong>routine blood work</strong> (homocysteine, ferritin, hs-CRP, insulin, ApoB) and your doctor using our
-            2-page Physician Briefing Sheet at a normal checkup—no day-to-day clinic visits needed for generally healthy adults.
+            Built by default around <strong>periodic blood work</strong> (homocysteine, ferritin, hs-CRP, insulin, ApoB) and transparent,
+            confident collaboration with your physician via our free <strong>2-Page Physician Briefing Sheet</strong> at routine checkups.
           </p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">2. Built for Wearables — Yet Optional</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">2. Biometric Guardrails (+ Paper-First Mode)</div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Pairs natively with Apple Watch, Oura, Garmin, Whoop, or OTC CGM guardrails—yet gadgets are <strong>never required</strong>:
-            roughly <strong>80% of the benefit</strong> comes from ordinary groceries, five kitchen tools, morning light, movement, and cool sleep.
+            Pairs natively with Apple Watch, Oura, Garmin, Whoop, or OTC CGM (zero subscriptions)—or start with the
+            <strong>adapted Paper-First simplification</strong> capturing <strong>~80% of the benefit</strong> via groceries, 5 kitchen tools, daylight, movement, and cool sleep.
           </p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
@@ -791,7 +804,20 @@
           <span class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certlife.info)</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Amazon Book Link -->
+          <a
+            href="https://www.amazon.com/dp/B0HTKC88MP"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Get The CERT Life Protocol on Amazon"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:text-certNavy text-slate-600 font-semibold transition"
+          >
+            <svg class="w-3.5 h-3.5 text-certAmber shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Book on Amazon</span>
+          </a>
           <!-- Official YouTube Channel Link (Bidirectional Entity Verification) -->
           <a
             href="https://www.youtube.com/@certlife"
