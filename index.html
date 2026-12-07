@@ -6,21 +6,56 @@
   <title>The CERT Life Protocol™ — Reader Resource Hub &amp; Interactive Fillable PDF Toolkit</title>
   <meta
     name="description"
-    content="Official Reader Resource Page for The CERT Life Protocol™ by Jacob Rivera (certlife.info). Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, generate 14-day kitchen-prep calendar alerts, and join the optional Founding Reader App Waitlist."
+    content="From diet to protocol: Official Reader Resource Hub for The CERT Life Protocol™ by Jacob Rivera (certlife.info). Biometric- and lab-guided 14-day metabolic state-machine with free 11-page Interactive Fillable PDF Toolkit, 2-Page Physician Briefing Sheet, and 1-click calendar generator."
   />
+  <link rel="canonical" href="https://certlife.info/" />
 
   <!-- Official Brand Favicon & Social Share Preview (Open Graph / X) -->
   <link rel="icon" type="image/jpeg" href="./cert-life-logo.jpg" />
   <link rel="apple-touch-icon" href="./cert-life-logo.jpg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="The CERT Life Protocol™ — Reader Resource Hub" />
+  <meta property="og:url" content="https://certlife.info/" />
+  <meta property="og:title" content="The CERT Life Protocol™ — Software for Your Metabolism™" />
   <meta
     property="og:description"
-    content="Download your 11-page Interactive Fillable &amp; Printable PDF Toolkit, 1-click 14-day kitchen-prep calendar generator, and 2-page Physician Briefing Sheet."
+    content="From diet to protocol: Download your free 11-page Interactive Fillable &amp; Printable PDF Toolkit, 1-click 14-day kitchen-prep calendar generator, and 2-page Physician Briefing Sheet."
   />
   <meta property="og:image" content="https://certlife.info/cert-life-logo.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://certlife.info/cert-life-logo.jpg" />
+
+  <!-- Entity Verification Structured Data (Links certlife.info <-> YouTube @certlife) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://certlife.info/#organization",
+        "name": "The CERT Life Protocol",
+        "alternateName": "CERT Life",
+        "url": "https://certlife.info/",
+        "logo": "https://certlife.info/cert-life-logo.jpg",
+        "founder": {
+          "@type": "Person",
+          "name": "Jacob Rivera"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@certlife"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://certlife.info/#website",
+        "url": "https://certlife.info/",
+        "name": "The CERT Life Protocol™ — Official Reader Resource Hub",
+        "publisher": {
+          "@id": "https://certlife.info/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 
   <!--
   ==============================================================================
@@ -32,8 +67,11 @@
        - CERT_Life_Fillable_Toolkit_Pack_Letter.pdf
        - CERT_Life_AppendixA_Physician_Briefing_2Page.pdf
   3. Enable GitHub Pages (main / root) + custom domain `certlife.info` + Enforce HTTPS.
-  4. Your deployed Google Apps Script Web App URL (ending in `/exec`) is already
-     wired into `CONFIG.waitlistEndpoint` near the bottom of this file.
+  4. Your deployed Google Apps Script Web App URL (ending in `/exec`) is preserved
+     verbatim inside `CONFIG.waitlistEndpoint` near the bottom of this file.
+  5. YouTube Entity Sync: `https://www.youtube.com/@certlife` is wired into the
+     JSON-LD `sameAs` block above and linked cleanly in the footer. Once Video 1
+     (Channel Trailer) is published, you can promote it to a homepage embed.
   ==============================================================================
   -->
 
@@ -165,7 +203,7 @@
         <div class="lg:col-span-8 space-y-5">
           <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider bg-white/10 border border-white/20 px-3 py-1.5 rounded-full text-teal-100">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            The CERT Metabolic State-Machine • Software for Your Metabolism™
+            From Diet to Protocol • Software for Your Metabolism™
           </div>
 
           <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
@@ -173,8 +211,9 @@
           </h1>
 
           <p class="font-serif text-base sm:text-lg text-teal-50/95 leading-relaxed">
-            Everything you need to run your 4-phase, 14-day cyclic state-machine (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild)
-            and its <strong class="font-sans font-semibold text-white">12 real-world biological &amp; environmental collisions solved</strong>
+            Grounded in medical science and built to pair with <strong class="font-sans font-semibold text-white">routine blood work, biometrics, and physician collaboration</strong>
+            (wearables supported, yet optional), everything you need to run your 4-phase, 14-day metabolic state-machine
+            (Clear &rarr; Prime &rarr; Consolidate &rarr; Rebuild) and its <strong class="font-sans font-semibold text-white">12 real-world collisions solved</strong>
             is ready immediately—100% standalone with no mandatory app or subscription, including your
             <strong class="font-sans font-semibold text-white">11-page Interactive Fillable &amp; Printable PDF Toolkit</strong>,
             a 1-click <strong class="font-sans font-semibold text-white">Kitchen-Prep Calendar Generator</strong>, and your
@@ -255,20 +294,20 @@
         </p>
       </div>
 
-      <!-- 3 Quick Reassurance Cards -->
+      <!-- 3 Quick Reassurance & Precision Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">1. No Day-to-Day Doctor Needed</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">1. Lab-Guided &amp; Doctor-Ready</div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Generally healthy adults simply hand our 2-page briefing sheet to their doctor at a routine checkup and baseline blood draw.
-            The strict supervision gates in the book simply protect people managing serious existing medical conditions.
+            Built to pair seamlessly with <strong>routine blood work</strong> (homocysteine, ferritin, hs-CRP, insulin, ApoB) and your doctor using our
+            2-page Physician Briefing Sheet at a normal checkup—no day-to-day clinic visits needed for generally healthy adults.
           </p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">2. No Gadgets or Paid Apps Needed</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-certTeal">2. Built for Wearables — Yet Optional</div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Roughly <strong>80% of the benefit</strong> comes from ordinary grocery food, five kitchen tools (pressure cooker, jars, glass containers),
-            basic vitamins, morning sunlight, movement, and cool sleep. Wearables and light panels are 100% optional.
+            Pairs natively with Apple Watch, Oura, Garmin, Whoop, or OTC CGM guardrails—yet gadgets are <strong>never required</strong>:
+            roughly <strong>80% of the benefit</strong> comes from ordinary groceries, five kitchen tools, morning light, movement, and cool sleep.
           </p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
@@ -738,7 +777,7 @@
   ========================================================================== -->
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs text-slate-500 leading-relaxed">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-lg bg-[#252F42] border border-amber-400/35 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 64 64" class="w-5 h-5" aria-hidden="true">
@@ -751,7 +790,23 @@
           </span>
           <span class="font-bold text-certNavy text-sm">The CERT Life Protocol™ — Reader Resource Hub (certlife.info)</span>
         </div>
-        <div>&copy; 2026 Jacob Rivera. All rights reserved.</div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <!-- Official YouTube Channel Link (Bidirectional Entity Verification) -->
+          <a
+            href="https://www.youtube.com/@certlife"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The CERT Life Protocol on YouTube (@certlife)"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:text-certNavy text-slate-600 font-semibold transition"
+          >
+            <svg class="w-4 h-4 text-red-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a2.997 2.997 0 00-2.11-2.123C19.524 3.562 12 3.562 12 3.562s-7.524 0-9.388.501a2.997 2.997 0 00-2.11 2.123C0 8.062 0 12 0 12s0 3.938.502 5.814a2.997 2.997 0 002.11 2.123c1.864.501 9.388.501 9.388.501s7.524 0 9.388-.501a2.997 2.997 0 002.11-2.123C24 15.938 24 12 24 12s0-3.938-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span>YouTube (@certlife)</span>
+          </a>
+          <div>&copy; 2026 Jacob Rivera. All rights reserved.</div>
+        </div>
       </div>
 
       <p>
